@@ -42,7 +42,7 @@
 ```text
 firmware/
 ├─ self-test/                 # 硬件自检：先跑通自检，再写控制
-├─ versions/                  # 真正烧录过的整机代码，按版本保留
+├─ versions/                  # 整机/备选版本，按调试过程保留
 │  ├─ v1-state-machine/       # 完整模块化 G 题状态机（main.c + bsp.c + car.c）
 │  ├─ single-file/            # 单文件完整逻辑，便于对照/移植
 │  ├─ v2-software-pwm/        # 软件 PWM 版本（右电机 85% 起转）
@@ -59,7 +59,7 @@ firmware/
 | v2-software-pwm | `main_soft.c` | 不用 TIM2 硬件 PWM，改用 50Hz 软件 PWM；注释记录了“右电机要 85% 才起转”的实测阈值。 |
 | v3-bangbang | `main_bangbang.c` | **最终简化版**：只用静态 GPIO，不依赖 TIM2/PID；注释写明静态电平组合被反复验证。按文件修改时间和现有材料，这是烧毁前最后使用的版本。 |
 
-> 说明：v1 的完整状态机并不等于“最后跑通的版本”。当时为了排查电机/TIM2 通路，逐步退到软件 PWM 和静态 GPIO；仓库保留了这条版本链，没有把最终简化版伪装成一开始就设计好的方案。
+> 说明：v1 的完整状态机并不等于“最后跑通的版本”。当时为了排查电机/TIM2 通路，逐步退到软件 PWM 和静态 GPIO；仓库保留了这条版本链，没有把最终简化版伪装成一开始就设计好的方案。逐文件的入口/依赖核对见 [`docs/code-map.md`](docs/code-map.md)。
 
 ## 4. 自检与构建
 
@@ -113,5 +113,6 @@ stm32f103-smart-car/
 └─ docs/
    ├─ bringup.md              # 上电/自检顺序
    ├─ failure-analysis.md     # 烧毁复盘
+   ├─ code-map.md             # 每个 .c 的位置/入口/依赖核对
    └─ ai-collaboration.md     # AI 边界
 ```
