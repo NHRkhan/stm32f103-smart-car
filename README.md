@@ -28,6 +28,8 @@
 - [`hardware/perfboard.md`](hardware/perfboard.md) — 洞洞板布局与焊接顺序
 - [`hardware/wiring.png`](hardware/wiring.png) — 接线图
 - [`hardware/perfboard.png`](hardware/perfboard.png) — 洞洞板布局图
+- [`hardware/smartcar-schematic.jpg`](hardware/smartcar-schematic.jpg) — 整机原理图
+- [`hardware/smartcar-pcb.jpg`](hardware/smartcar-pcb.jpg) — PCB 设计图（嘉立创 EDA）
 
 ### 几个关键决定
 
